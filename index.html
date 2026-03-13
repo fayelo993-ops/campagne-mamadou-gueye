@@ -219,7 +219,7 @@ section{padding:5.5rem 6%;}
 
 /* ===== REJOINDRE ===== */
 .join-section{background:var(--gris-clair);}
-.join-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:start;}
+.join-grid{display:flex;justify-content:center;}
 .join-info h3{font-size:1.2rem;font-weight:800;color:var(--bleu-fonce);margin-bottom:1rem;text-transform:uppercase;letter-spacing:0.04em;}
 .join-info p{font-size:0.92rem;line-height:1.85;color:var(--gris);margin-bottom:1rem;font-weight:300;}
 .c-row{display:flex;align-items:center;gap:0.8rem;margin-bottom:0.7rem;}
@@ -234,8 +234,8 @@ section{padding:5.5rem 6%;}
 .join-social-btn:hover{transform:translateY(-2px);opacity:0.9;}
 .join-social-btn svg{width:16px;height:16px;fill:currentColor;}
 
-.join-form{background:white;padding:2rem;border-radius:12px;box-shadow:0 4px 30px rgba(26,53,181,0.08);}
-.join-form h4{font-size:1rem;font-weight:800;color:var(--bleu-fonce);margin-bottom:1.2rem;text-transform:uppercase;letter-spacing:0.05em;}
+
+
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;}
 .join-form input,.join-form select,.join-form textarea{width:100%;padding:0.85rem 1rem;border:1.5px solid #dde3f0;border-radius:8px;font-family:'Montserrat',sans-serif;font-size:0.88rem;color:var(--texte);outline:none;transition:border 0.2s;background:white;margin-bottom:0.8rem;}
 .join-form input:focus,.join-form select:focus,.join-form textarea:focus{border-color:var(--bleu);}
@@ -686,31 +686,7 @@ footer{background:#06123f;padding:3rem 6% 1.5rem;}
         </div>
       </div>
     </div>
-    <div class="join-form">
-      <h4>Rejoindre le MRV</h4>
-      <form name="rejoindre-mrv" method="POST" data-netlify="true">
-        <input type="hidden" name="form-name" value="rejoindre-mrv">
-        
-        <div class="form-row">
-          <input type="text" name="prenom" placeholder="Prénom" required>
-          <input type="text" name="nom" placeholder="Nom de famille" required>
-        </div>
-        <input type="tel" name="telephone" placeholder="Téléphone / WhatsApp" required>
-        <input type="email" name="email" placeholder="Email (optionnel)">
-        <input type="text" name="quartier" placeholder="Votre quartier à Yoff">
-        <select name="engagement">
-          <option value="">Comment souhaitez-vous aider ?</option>
-          <option>Militant de terrain</option>
-          <option>Réseaux sociaux & communication</option>
-          <option>Organisation d'événements</option>
-          <option>Soutien financier</option>
-          <option>Transport & logistique</option>
-          <option>Autre</option>
-        </select>
-        <textarea name="message" placeholder="Un message pour l'équipe MRV..."></textarea>
-        <button type="submit" class="btn-submit">Rejoindre le MRV — Le Choix de l'Unité →</button>
-      </form>
-    </div>
+    
   </div>
 </section>
 
@@ -786,6 +762,65 @@ if(window.location.search.includes('success=true')){
 <script>
 function toggleMenu(){
   document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Envoi WhatsApp
+function envoyerWhatsApp(){
+  const prenom = document.getElementById('prenom').value.trim();
+  const nom = document.getElementById('nom').value.trim();
+  const telephone = document.getElementById('telephone').value.trim();
+  const quartier = document.getElementById('quartier').value.trim();
+  const engagement = document.getElementById('engagement').value;
+  const message = document.getElementById('message').value.trim();
+
+  if(!prenom || !nom || !telephone){
+    alert('Veuillez remplir au minimum votre Prénom, Nom et Téléphone.');
+    return;
+  }
+
+  const texte = `🌐 *Nouvelle inscription MRV*
+
+`
+    + `👤 *Nom :* ${prenom} ${nom}
+`
+    + `📞 *Téléphone :* ${telephone}
+`
+    + `📍 *Quartier :* ${quartier || 'Non précisé'}
+`
+    + `🤝 *Engagement :* ${engagement || 'Non précisé'}
+`
+    + `💬 *Message :* ${message || 'Aucun'}
+
+`
+    + `_Le Choix de l'Unité — Yoff 2027_ 🇸🇳`;
+
+  const url = 'https://wa.me/221771243939?text=' + encodeURIComponent(texte);
+  window.open(url, '_blank');
+
+  document.getElementById('merciOverlay').classList.add('show');
+}
+
+// WhatsApp inscription
+function envoyerWA(){
+  const prenom = document.getElementById('f-prenom').value.trim();
+  const nom = document.getElementById('f-nom').value.trim();
+  const tel = document.getElementById('f-tel').value.trim();
+  const quartier = document.getElementById('f-quartier').value.trim();
+  const engagement = document.getElementById('f-engagement').value;
+  const msg = document.getElementById('f-message').value.trim();
+  if(!prenom || !nom || !tel){
+    alert('Veuillez remplir votre Prénom, Nom et Téléphone.');
+    return;
+  }
+  const texte = '🌐 *Inscription MRV — Yoff 2027*\n\n'
+    + '👤 *Nom :* ' + prenom + ' ' + nom + '\n'
+    + '📞 *Téléphone :* ' + tel + '\n'
+    + '📍 *Quartier :* ' + (quartier||'Non précisé') + '\n'
+    + '🤝 *Engagement :* ' + (engagement||'Non précisé') + '\n'
+    + '💬 *Message :* ' + (msg||'Aucun') + '\n\n'
+    + '_Le Choix de l Unité — Mamadou Gueye 2027_ 🇸🇳';
+  window.open('https://wa.me/221771243939?text=' + encodeURIComponent(texte), '_blank');
+  document.getElementById('merciOverlay').classList.add('show');
 }
 
 // Compteur élections 2027
